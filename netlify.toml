@@ -1,0 +1,15 @@
+[build]
+  publish = "."
+
+# Security headers for main landing page & Studio
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Explicitly allow customer websites (Wix, Squarespace, WordPress, etc.) to iframe widget.html
+[[headers]]
+  for = "/widget.html"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors *"

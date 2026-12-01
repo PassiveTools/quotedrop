@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuoteDrop Studio — Instant Quote Calculator Builder</title>
+    <meta
+      name="description"
+      content="Customize your instant quote calculator, preview live changes, manage captured leads, and generate shareable links and website embed codes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="studio-body" data-page="studio">
+    <header class="studio-header">
+      <div class="studio-header-inner">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <a href="index.html" class="brand-mark" aria-label="Back to QuoteDrop Home">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                <path d="M9.5 14.5l1.7 1.7 3.8-4.2" />
+              </svg>
+            </span>
+            <span>QuoteDrop Studio</span>
+          </a>
+        </div>
+
+        <div class="studio-tabs" role="tablist" aria-label="Studio Sections">
+          <button type="button" class="studio-tab active" role="tab" data-studio-tab="builder">
+            Builder &amp; Preview
+          </button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="leads">
+            Leads Inbox
+            <span id="leads-tab-count" class="tab-count">0</span>
+          </button>
+          <button type="button" class="studio-tab" role="tab" data-studio-tab="share">
+            Share &amp; Embed
+          </button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-reset-template" type="button" class="btn btn-ghost btn-sm">Reset</button>
+          <button id="btn-copy-live-link" type="button" class="btn btn-primary btn-sm">Copy Live Link</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="studio-main">
+      <h1 class="sr-only">QuoteDrop Studio Calculator Builder</h1>
+
+      <!-- PANEL 1: BUILDER & LIVE PREVIEW -->
+      <section data-studio-panel="builder">
+        <div class="studio-toolbar">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);">
+              Template
+            </span>
+            <div id="template-switcher" class="template-switcher"></div>
+          </div>
+
+          <button type="button" class="btn btn-secondary btn-sm" data-checkout="setup">
+            Want us to set this up for you? ($49)
+          </button>
+        </div>
+
+        <div class="studio-workspace">
+          <!-- Left: Editor Controls -->
+          <div class="editor-stack">
+            <!-- 1. Brand & Identity -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>1. Brand &amp; Identity</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-businessName">Business Name</label>
+                  <input id="cfg-businessName" class="qd-input" type="text" placeholder="e.g. Pine & Cedar Cleaning" />
+                </div>
+                <div class="field">
+                  <label for="cfg-phone">Phone Number (optional)</label>
+                  <input id="cfg-phone" class="qd-input" type="text" placeholder="(512) 555-0194" />
+                </div>
+                <div class="field full">
+                  <label for="cfg-tagline">Headline / Tagline</label>
+                  <input id="cfg-tagline" class="qd-input" type="text" placeholder="Transparent instant estimate — no walkthrough needed" />
+                </div>
+                <div class="field full">
+                  <label for="cfg-brandColor">Brand Accent Color</label>
+                  <div class="color-row">
+                    <input id="cfg-brandColor" type="color" style="width:38px;height:34px;border:1px solid var(--border-strong);border-radius:6px;padding:2px;background:#fff;" />
+                    <div id="brand-swatches" class="color-row"></div>
+                  </div>
+                </div>
+                <div class="field full">
+                  <div class="toggle-row">
+                    <div>
+                      <strong>White-Label Mode <span class="pro-tag">Pro</span></strong>
+                      <span>Removes the "Powered by QuoteDrop" footer link on your live calculator.</span>
+                    </div>
+                    <input id="cfg-whiteLabel" type="checkbox" style="width:18px;height:18px;accent-color:var(--brand);" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Base Fee & Range Buffer -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>2. Base Fee &amp; Estimate Range</h2>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label for="cfg-baseFee">Base Service Fee ($)</label>
+                  <input id="cfg-baseFee" class="qd-input" type="number" min="0" step="5" />
+                  <span class="field-hint">Starting dispatch/minimum fee before room or unit rates.</span>
+                </div>
+                <div class="field">
+                  <label for="cfg-rangeBufferPct">Estimate Range Buffer (±%)</label>
+                  <input id="cfg-rangeBufferPct" class="qd-input" type="number" min="0" max="25" step="1" />
+                  <span class="field-hint">Set 8 for ±8% range (recommended), or 0 for an exact dollar quote.</span>
+                </div>
+                <div class="field">
+                  <label for="cfg-ctaText">Submit Button Label</label>
+                  <input id="cfg-ctaText" class="qd-input" type="text" />
+                </div>
+                <div class="field">
+                  <label for="cfg-disclaimer">Price Disclaimer</label>
+                  <input id="cfg-disclaimer" class="qd-input" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Service Tiers -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>3. Service Tiers</h2>
+                <button id="btn-add-tier" type="button" class="btn btn-secondary btn-sm">+ Add Tier</button>
+              </div>
+              <div id="tiers-editor" class="editor-list"></div>
+            </div>
+
+            <!-- 4. Sizing Sliders -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>4. Sizing Sliders (Beds, Baths, Sq Ft)</h2>
+                <button id="btn-add-unit" type="button" class="btn btn-secondary btn-sm">+ Add Slider</button>
+              </div>
+              <div id="units-editor" class="editor-list"></div>
+            </div>
+
+            <!-- 5. Frequency Discounts -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>5. Recurring Frequency Discounts</h2>
+                <button id="btn-add-freq" type="button" class="btn btn-secondary btn-sm">+ Add Plan</button>
+              </div>
+              <div id="freq-editor" class="editor-list"></div>
+            </div>
+
+            <!-- 6. Optional Add-Ons -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>6. Optional Add-Ons</h2>
+                <button id="btn-add-addon" type="button" class="btn btn-secondary btn-sm">+ Add Extra</button>
+              </div>
+              <div id="addons-editor" class="editor-list"></div>
+            </div>
+
+            <!-- 7. Lead Alerts & Booking Links -->
+            <div class="editor-card">
+              <div class="editor-card-head">
+                <h2>7. Instant Lead Alerts &amp; Booking <span class="pro-tag">Pro</span></h2>
+                <button id="btn-test-webhook" type="button" class="btn btn-secondary btn-sm">Send Test Alert</button>
+              </div>
+              <div class="field-grid">
+                <div class="field full">
+                  <label for="cfg-webhookUrl">Webhook URL (Formspree, Zapier, or Make)</label>
+                  <input id="cfg-webhookUrl" class="qd-input" type="url" placeholder="https://formspree.io/f/your-id" />
+                  <span class="field-hint">Every quote submission sends an instant JSON POST with customer contact info &amp; quote breakdown.</span>
+                </div>
+                <div class="field">
+                  <label for="cfg-bookingUrl">Calendly or Stripe Deposit Link (optional)</label>
+                  <input id="cfg-bookingUrl" class="qd-input" type="url" placeholder="https://calendly.com/your-cleaning-co" />
+                </div>
+                <div class="field">
+                  <label for="cfg-bookingLabel">Booking Button Text</label>
+                  <input id="cfg-bookingLabel" class="qd-input" type="text" placeholder="Lock In Your Cleaning Date →" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Sticky Live Preview -->
+          <aside class="preview-column" aria-label="Live Calculator Preview">
+            <div class="preview-bar">
+              <span class="preview-label">Live Interactive Preview</span>
+              <div class="viewport-toggle">
+                <button type="button" class="viewport-btn active" data-viewport="desktop">Desktop</button>
+                <button type="button" class="viewport-btn" data-viewport="mobile">Mobile</button>
+              </div>
+            </div>
+            <div id="preview-stage" class="preview-stage">
+              <div id="studio-preview-mount"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PANEL 2: LEADS INBOX -->
+      <section data-studio-panel="leads" class="hidden">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Quote Leads</div>
+            <div id="kpi-total-leads" class="kpi-value tabular">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Quoted Pipeline</div>
+            <div id="kpi-pipeline-value" class="kpi-value tabular">$0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg. Quote Value</div>
+            <div id="kpi-avg-quote" class="kpi-value tabular">$0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Marked Booked</div>
+            <div id="kpi-booked-count" class="kpi-value tabular">0</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-toolbar">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;">
+              <input
+                id="leads-search"
+                class="qd-input"
+                style="max-width:280px;"
+                type="search"
+                placeholder="Search name, phone, email, ref..."
+              />
+              <select id="leads-status-filter" class="qd-input" style="max-width:170px;">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="booked">Booked</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button id="btn-load-sample-lead" type="button" class="btn btn-secondary btn-sm">+ Add Sample Lead</button>
+              <button id="btn-export-csv" type="button" class="btn btn-primary btn-sm">Export CSV</button>
+            </div>
+          </div>
+
+          <div id="leads-table-wrap" class="table-wrap hidden">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>Ref / Date</th>
+                  <th>Customer</th>
+                  <th>Job Details</th>
+                  <th>Estimate</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="leads-empty" class="empty-state">
+            <h3>No leads in this browser inbox yet</h3>
+            <p style="max-width:46ch;margin:0 auto 18px;">
+              Submit a test quote in the Live Preview (or load a sample cleaning lead) to see how your pipeline and CSV export work. For live websites, connect a Formspree/Zapier webhook so every customer quote emails you directly.
+            </p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('btn-load-sample-lead').click()">
+              Load Sample House Cleaning Lead
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SHARE & EMBED -->
+      <section data-studio-panel="share" class="hidden">
+        <div class="share-grid">
+          <!-- Direct Link Card -->
+          <div class="editor-card">
+            <div class="editor-card-head">
+              <h2>Direct Quote Link (Instagram Bio, SMS &amp; Google Profile)</h2>
+            </div>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">
+              Your entire calculator configuration is encoded directly inside this URL hash — zero database required. Paste it anywhere you talk to customers.
+            </p>
+            <div id="share-direct-url" class="code-box"></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button id="btn-copy-direct" type="button" class="btn btn-primary btn-sm">Copy Direct Link</button>
+              <a id="share-open-live" href="widget.html" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Open Live Widget ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Website Embed Card -->
+          <div class="editor-card">
+            <div class="editor-card-head">
+              <h2>Website Embed Code (Wix, Squarespace, WordPress)</h2>
+            </div>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">
+              Paste this snippet into any HTML / Embed block on your website. It automatically resizes to fit the calculator cleanly with no scrollbars.
+            </p>
+            <div id="share-embed-code" class="code-box"></div>
+            <button id="btn-copy-embed" type="button" class="btn btn-primary btn-sm">Copy Embed Code</button>
+          </div>
+
+          <!-- Quick Prospect Demo Link Generator -->
+          <div class="editor-card" style="grid-column:1 / -1;">
+            <div class="editor-card-head">
+              <h2>Quick Prospect Demo Link Generator</h2>
+            </div>
+            <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-secondary);">
+              Building personalized cold-outreach demos for local house cleaners? Type a prospect's business name, phone, and brand color below to generate a ready-to-send demo link using your current rates.
+            </p>
+            <div class="field-grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));align-items:end;">
+              <div class="field">
+                <label for="prospect-biz-name">Prospect Business Name</label>
+                <input id="prospect-biz-name" class="qd-input" type="text" placeholder="e.g. Sunbeam Maid Service" />
+              </div>
+              <div class="field">
+                <label for="prospect-biz-phone">Prospect Phone (optional)</label>
+                <input id="prospect-biz-phone" class="qd-input" type="text" placeholder="(512) 555-0199" />
+              </div>
+              <div class="field">
+                <label for="prospect-biz-color">Brand Color</label>
+                <input id="prospect-biz-color" type="color" value="#14532d" style="width:100%;height:41px;border:1px solid var(--border-strong);border-radius:6px;padding:3px;background:#fff;" />
+              </div>
+              <div>
+                <button id="btn-generate-prospect-demo" type="button" class="btn btn-primary btn-block">
+                  Generate &amp; Copy Demo Link
+                </button>
+              </div>
+            </div>
+            <div id="prospect-demo-output" class="code-box hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Graceful Checkout Modal -->
+    <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+      <div class="modal-card">
+        <h3 id="studio-modal-title" data-modal-title>Checkout</h3>
+        <p data-modal-body>Opening checkout...</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" data-close-modal>Continue in Studio</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

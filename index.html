@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuoteDrop — Instant Quote Calculator for House Cleaning Businesses</title>
+    <meta
+      name="description"
+      content="Stop losing cleaning jobs to slow callbacks. Embed a live instant quote calculator on your website or Instagram bio in 2 minutes and capture pre-qualified leads 24/7."
+    />
+    <meta property="og:title" content="QuoteDrop — Instant Quote Calculator for Local Service Businesses" />
+    <meta
+      property="og:description"
+      content="Let homeowners calculate their house cleaning estimate in 30 seconds and send you pre-qualified leads automatically."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="landing">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-mark" aria-label="QuoteDrop Home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              <path d="M9.5 14.5l1.7 1.7 3.8-4.2" />
+            </svg>
+          </span>
+          <span>QuoteDrop</span>
+        </a>
+
+        <nav id="nav-links" class="nav-links" aria-label="Primary Navigation">
+          <a href="#comparison">Why Instant Quotes</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#templates">Templates</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="studio.html" class="btn btn-secondary btn-sm">Open Studio</a>
+          <button type="button" class="btn btn-primary btn-sm" data-checkout="setup">Get $49 Setup</button>
+          <button
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="7" x2="21" y2="7" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="17" x2="21" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">For Residential Cleaning &amp; Maid Services</span>
+            <h1 class="display-title">
+              Stop losing cleaning jobs to <em>slow callbacks.</em>
+            </h1>
+            <p class="hero-sub">
+              Homeowners looking for a house cleaner message three companies at once. The first cleaner to show a clear price wins the booking — before you even finish your current job.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="studio.html" class="btn btn-primary btn-lg">Build Your Calculator Free</a>
+              <button type="button" class="btn btn-secondary btn-lg" data-checkout="setup">
+                Done-For-You Setup — $49
+              </button>
+            </div>
+
+            <div class="hero-proof">
+              <div class="proof-stat">
+                <strong>30 sec</strong>
+                <span>For a homeowner to price a 3-bed, 2-bath clean</span>
+              </div>
+              <div class="proof-stat">
+                <strong>2 min</strong>
+                <span>To embed on Wix, Squarespace, WordPress or IG bio</span>
+              </div>
+              <div class="proof-stat">
+                <strong>$0</strong>
+                <span>To start — zero logins, zero database bloat</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-demo-frame" id="live-demo">
+            <div class="demo-caption">
+              <span>Live interactive example — try moving the sliders</span>
+              <a href="studio.html?template=cleaning">Edit these rates in Studio →</a>
+            </div>
+            <div id="hero-calculator-mount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Before / After Comparison -->
+      <section class="section section-alt" id="comparison">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">The Hidden Leak in Your Website</span>
+            <h2 class="section-title">What happens when a homeowner lands on your site at 9:15 PM?</h2>
+            <p class="section-lead">
+              Most local cleaning websites bury prospects in a generic "Contact Us" box. By the time you return the call the next afternoon, they have already booked someone else.
+            </p>
+          </div>
+
+          <div class="comparison-grid">
+            <article class="compare-card">
+              <div class="compare-label">The Old Way</div>
+              <h3>Generic "Contact Us" Form</h3>
+              <ul class="compare-list">
+                <li>
+                  <span class="compare-mark bad" aria-hidden="true">✕</span>
+                  <span>Prospect has no idea whether your deep clean costs $180 or $450, so they bounce to Google.</span>
+                </li>
+                <li>
+                  <span class="compare-mark bad" aria-hidden="true">✕</span>
+                  <span>You play phone tag for two days just to ask bedrooms, bathrooms, pets, and oven add-ons.</span>
+                </li>
+                <li>
+                  <span class="compare-mark bad" aria-hidden="true">✕</span>
+                  <span>Tire-kickers looking for a $60 clean waste 20 minutes of your evening quoting by text.</span>
+                </li>
+                <li>
+                  <span class="compare-mark bad" aria-hidden="true">✕</span>
+                  <span>One-time shoppers never see how much they save by signing up for bi-weekly recurring visits.</span>
+                </li>
+              </ul>
+            </article>
+
+            <article class="compare-card featured">
+              <div class="compare-label">With QuoteDrop</div>
+              <h3>Your 24/7 Instant Quote Calculator</h3>
+              <ul class="compare-list">
+                <li>
+                  <span class="compare-mark good" aria-hidden="true">✓</span>
+                  <span>Homeowners pick Standard, Deep, or Move-Out, slide beds/baths/sq ft, and see a clear estimate range instantly.</span>
+                </li>
+                <li>
+                  <span class="compare-mark good" aria-hidden="true">✓</span>
+                  <span>Built-in recurring discounts ("Save 15% Bi-Weekly") automatically nudge shoppers toward steady monthly revenue.</span>
+                </li>
+                <li>
+                  <span class="compare-mark good" aria-hidden="true">✓</span>
+                  <span>Every lead arrives pre-qualified with home size, selected add-ons, phone, email, and estimated price.</span>
+                </li>
+                <li>
+                  <span class="compare-mark good" aria-hidden="true">✓</span>
+                  <span>Optional Calendly or Stripe deposit button lets ready-to-book clients lock in a slot on the spot.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Simple Setup</span>
+            <h2 class="section-title">Live on your website before your next cleaning job.</h2>
+            <p class="section-lead">
+              No complicated agency software or bloated monthly retainers. Configure your pricing once and paste a single link.
+            </p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-num">STEP 01</div>
+              <h3>Set your real rates</h3>
+              <p>
+                Open QuoteDrop Studio, start with our House Cleaning template, and adjust your base rate, per-bedroom/bath fees, recurring discounts, and add-ons like inside oven or fridge.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-num">STEP 02</div>
+              <h3>Embed or drop your link</h3>
+              <p>
+                Copy your auto-sizing embed snippet into Wix, Squarespace, WordPress, or GoDaddy — or drop your direct quote link straight into your Instagram bio and Google Business Profile.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-num">STEP 03</div>
+              <h3>Wake up to ready-to-book leads</h3>
+              <p>
+                Connect Formspree or Zapier to get instant email or SMS alerts the second someone requests a quote, plus export your full lead pipeline to CSV anytime.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Niche Templates -->
+      <section class="section section-alt" id="templates">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Built for Local Service Pros</span>
+            <h2 class="section-title">Start from a battle-tested template.</h2>
+            <p class="section-lead">
+              Built first for residential cleaners, with ready-to-customize calculators for mobile detailers, lawn crews, and event photographers.
+            </p>
+          </div>
+
+          <div class="templates-grid">
+            <a href="studio.html?template=cleaning" class="template-card primary-niche">
+              <div>
+                <span class="template-tag">Flagship Niche</span>
+                <h3>House Cleaning &amp; Maid Services</h3>
+                <p>Standard, Deep &amp; Move-Out tiers, bed/bath/sq ft sliders, bi-weekly savings, and oven/fridge/pet add-ons.</p>
+              </div>
+              <span class="template-link">Open Cleaning Template →</span>
+            </a>
+
+            <a href="studio.html?template=detailing" class="template-card">
+              <div>
+                <span class="template-tag subtle">Template</span>
+                <h3>Mobile Auto Detailing</h3>
+                <p>Express, Full In &amp; Out, and Ceramic tiers with seating rows, multi-vehicle count, and pet hair/ozone add-ons.</p>
+              </div>
+              <span class="template-link">Open Detailing Template →</span>
+            </a>
+
+            <a href="studio.html?template=lawncare" class="template-card">
+              <div>
+                <span class="template-tag subtle">Template</span>
+                <h3>Lawn Care &amp; Turf</h3>
+                <p>Mow/Edge/Blow, Bed Care &amp; Overgrowth Reset with lot size slider, weekly route discounts, and mulch/leaf extras.</p>
+              </div>
+              <span class="template-link">Open Lawn Template →</span>
+            </a>
+
+            <a href="studio.html?template=photography" class="template-card">
+              <div>
+                <span class="template-tag subtle">Template</span>
+                <h3>Event Photography</h3>
+                <p>Coverage hours, guest count, dual-shooter upgrades, 24-hr sneak peeks, and print album add-ons.</p>
+              </div>
+              <span class="template-link">Open Photo Template →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Simple, Honest Pricing</span>
+            <h2 class="section-title">Pays for itself on your very first booked cleaning.</h2>
+            <p class="section-lead">
+              One average residential deep clean brings in $250–$400. Build it free yourself, or let us configure and install everything for you in 24 hours.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <!-- Tier 1: Free Starter -->
+            <article class="price-card">
+              <div class="price-tier">Free Starter</div>
+              <div class="price-amount">
+                <strong>$0</strong>
+                <span>/ forever</span>
+              </div>
+              <p class="price-desc">
+                Try QuoteDrop live on your site or Instagram bio with zero risk.
+              </p>
+              <ul class="price-features">
+                <li>1 custom instant quote calculator</li>
+                <li>Direct share link &amp; website embed code</li>
+                <li>All 4 local service niche templates</li>
+                <li>Built-in local Leads Inbox</li>
+                <li>Includes "Powered by QuoteDrop" badge</li>
+              </ul>
+              <a href="studio.html" class="btn btn-secondary btn-block">Start Free in Studio</a>
+              <p class="price-note">No credit card required</p>
+            </article>
+
+            <!-- Tier 2: Done-For-You Setup -->
+            <article class="price-card featured">
+              <span class="price-badge">Most Popular</span>
+              <div class="price-tier">Done-For-You Setup</div>
+              <div class="price-amount">
+                <strong>$49</strong>
+                <span>one-time</span>
+              </div>
+              <p class="price-desc">
+                Too busy cleaning homes to tinker with embeds? We build and install it for you.
+              </p>
+              <ul class="price-features">
+                <li>We configure your exact rates, tiers &amp; add-ons</li>
+                <li>Instant email lead alerts wired (Formspree/Zapier)</li>
+                <li>Installed on your website &amp; Instagram bio</li>
+                <li>Custom brand colors &amp; white-label setup</li>
+                <li>Includes 30 days of QuoteDrop Pro free</li>
+              </ul>
+              <button type="button" class="btn btn-primary btn-block" data-checkout="setup">
+                Book $49 Done-For-You Setup
+              </button>
+              <p class="price-note">Delivered within 24 hours · 100% satisfaction guarantee</p>
+            </article>
+
+            <!-- Tier 3: QuoteDrop Pro -->
+            <article class="price-card">
+              <div class="price-tier">QuoteDrop Pro</div>
+              <div class="price-amount">
+                <strong>$29</strong>
+                <span>/ month</span>
+              </div>
+              <p class="price-desc">
+                Full white-label quote engine built to convert leads into booked recurring clients.
+              </p>
+              <ul class="price-features">
+                <li>White-label mode (removes QuoteDrop badge)</li>
+                <li>Instant email &amp; SMS webhook alerts</li>
+                <li>Calendly &amp; Stripe deposit booking buttons</li>
+                <li>Unlimited price edits &amp; calculators</li>
+                <li>One-click CSV lead export anytime</li>
+              </ul>
+              <button type="button" class="btn btn-secondary btn-block" data-checkout="pro">
+                Upgrade to Pro — $29/mo
+              </button>
+              <p class="price-note">Cancel anytime in one click</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section section-alt" id="faq">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Common Questions</span>
+            <h2 class="section-title">Straight answers before you launch.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What if a home is much messier than the customer described?</summary>
+              <p>
+                QuoteDrop displays a tight estimate range (for example, ±8% like "$210 – $245") alongside your customizable disclaimer: "Final price confirmed on arrival." You keep full flexibility while giving serious homeowners the price transparency they need to reach out.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Do I need a website to use QuoteDrop?</summary>
+              <p>
+                Not at all. Every calculator gets a clean, mobile-friendly direct link you can paste into your Instagram bio, Facebook page, Google Business Profile, or text directly to prospects who DM you asking "How much for a 3-bedroom clean?"
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Will the embed work on Wix, Squarespace, WordPress, or GoDaddy?</summary>
+              <p>
+                Yes. QuoteDrop gives you a standard responsive HTML embed snippet that drops into any "Embed HTML" block in under two minutes — and automatically resizes its height so there are never awkward inner scrollbars.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do I get notified the moment a lead submits a quote?</summary>
+              <p>
+                Paste a free Formspree URL or Zapier/Make webhook into QuoteDrop Studio. Every time a homeowner submits their quote, you receive an instant email (or SMS via Zapier) with their name, phone, email, home size, add-ons, and estimated price. On our $49 Done-For-You Setup, we wire this up and test it for you.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I change my prices or add seasonal specials later?</summary>
+              <p>
+                Yes — edit any base fee, bedroom rate, recurring discount, or add-on inside Studio in seconds and grab your updated link or embed code immediately.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What happens after the 30 days of Pro included in the $49 setup?</summary>
+              <p>
+                You can continue on QuoteDrop Pro ($29/mo) to keep white-label branding and booking links, or drop down to Free Starter ($0) anytime with no lock-in contracts.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA Band -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-band">
+            <div>
+              <h2>Turn website visitors into booked cleanings while you work.</h2>
+              <p>
+                Build your first calculator free in QuoteDrop Studio right now, or grab our $49 Done-For-You Setup and let us launch it for you by tomorrow.
+              </p>
+            </div>
+            <div class="cta-band-actions">
+              <a href="studio.html" class="btn btn-inverse btn-lg">Open Studio Free</a>
+              <button type="button" class="btn btn-inverse-outline btn-lg" data-checkout="setup">
+                Get $49 Setup
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand-mark">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              <path d="M9.5 14.5l1.7 1.7 3.8-4.2" />
+            </svg>
+          </span>
+          <span>QuoteDrop</span>
+        </div>
+        <div class="footer-links">
+          <a href="studio.html">Studio Builder</a>
+          <a href="widget.html">Standalone Demo</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>© 2026 QuoteDrop · Instant Quote Calculators for Local Services</div>
+      </div>
+    </footer>
+
+    <!-- Graceful Checkout Modal (shown only before Stripe links are pasted into app.js) -->
+    <div id="checkout-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <h3 id="modal-title" data-modal-title>Checkout</h3>
+        <p data-modal-body>Opening checkout...</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal>Close</button>
+          <a href="studio.html" class="btn btn-primary">Open QuoteDrop Studio Free</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
