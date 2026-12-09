@@ -5,8 +5,8 @@
 // ============================================================================
 // PAYMENT LINKS — Paste your live Stripe Payment Links below and push to main
 // ============================================================================
-const STRIPE_SETUP_URL = "REPLACE_WITH_STRIPE_49_SETUP_LINK";
-const STRIPE_CHECKOUT_URL = "REPLACE_WITH_STRIPE_29_PRO_LINK";
+const STRIPE_SETUP_URL = "https://buy.stripe.com/8x200jfmJcVV9n55q3gjC00";
+const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/dRmcN53E1f437eX8CfgjC01";
 
 const QUOTEDROP_STORAGE_KEYS = {
   DRAFT_CONFIG: "quotedrop_studio_config_v1",
